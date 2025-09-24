@@ -1,0 +1,17 @@
+[project]
+name = "any2markdown"
+version = "0.1.0"
+description = "implementation based on large models to convert any document to Markdown format"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "docx2pdf>=0.1.8",
+    "dotenv>=0.9.9",
+    "fastapi[standard]>=0.115.13",
+    "langchain>=0.3.26",
+    "langchain-deepseek>=0.1.3",
+    "langgraph>=0.4.8",
+    "loguru>=0.7.3",
+    "requests>=2.32.4",
+    "uvicorn>=0.34.3",
+]
