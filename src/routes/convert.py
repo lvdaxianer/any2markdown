@@ -1,11 +1,9 @@
 from fastapi import APIRouter, BackgroundTasks
-from src.models import ResponseModel, EnvEnumModel, ParserTypeModel, TokenVariableModel
+from src.models import ResponseModel, ParserTypeModel
 from pydantic import BaseModel
-from src.utils import is_file, get_env_or_default, response_parse_result
+from src.utils import is_file, response_parse_result
 from src.parser import discover_parser
 from loguru import logger
-from datetime import datetime
-import threading
 
 ## body 请求体
 class PathModel(BaseModel):
@@ -13,17 +11,6 @@ class PathModel(BaseModel):
 
 ## 这里 构建单个实例
 router = APIRouter()
-
-def get_time() -> str:
-    """
-    获取时间
-
-    Returns: 返回时分秒 年月日
-    """
-    now = datetime.now()
-    formatted_time = now.strftime("%Y年%m月%d日 %H时%M分%S秒")
-
-    return formatted_time
 
 async def async_parse_file(file_path: str, token: str):
     """
@@ -33,9 +20,7 @@ async def async_parse_file(file_path: str, token: str):
     :param token: 文件凭证id
     """
 
-    logger.info(f"pid: {threading.get_ident()}, 开始时间: {get_time()}")
     response = discover_parser.invoke({"file_path": file_path, "token": token})
-    logger.info(f"pid: {threading.get_ident()}, 结束时间: {get_time()}")
 
     ## 解析失败的核心 日志
     if response is None:

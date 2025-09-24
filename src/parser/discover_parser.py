@@ -1,6 +1,5 @@
 from typing import Dict, Any
 from src.models import ParserTypeModel
-from .markdown_parser import MarkdownParser
 from .pdf_parser import PdfParser
 from .txt_parser import TxtParser
 from .image_parser import ImageParser
@@ -11,7 +10,7 @@ from langchain.tools import tool
 
 ## 文件映射解析器
 file_mapping_parser: Dict[ParserTypeModel, type[BaseParser]] = {
-    ParserTypeModel.md: MarkdownParser,
+    ParserTypeModel.md: TxtParser,
     ParserTypeModel.txt: TxtParser,
     ParserTypeModel.pdf: PdfParser,
     ParserTypeModel.jpg: ImageParser,
